@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🎉 Happy Birthday — Ultimate 🎂</title>
+<style>
+  :root{
+    --pink:#ff4081;
+    --pink-dark:#e91e63;
+    --text:#26042e;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    color:var(--text);
+    background: linear-gradient(160deg,#ffdde1,#ee9ca7 45%, #fd8ba3);
+    overflow:hidden;
+    display:grid;
+    place-items:center;
+  }
+
+  /* ===== Background Cake + Candle Flames ===== */
+  .bg-wrap{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    display:grid; place-items:end center; padding-bottom:8vh;
+  }
+  .cake-wrap{
+    position:relative; width:min(60vmin,520px); filter:drop-shadow(0 10px 30px rgba(0,0,0,.35));
+    animation:sway 3s ease-in-out infinite alternate;
+  }
+  .cake-img{ width:100%; display:block; }
+  /* Candle flames (3 lilin contoh) — posisikan sesuai kue kamu */
+  .flame{
+    --x:50%; --y:12%;
+    position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-100%);
+    width:14px; height:22px; border-radius:50% 50% 45% 45%;
+    background: radial-gradient(40% 60% at 50% 55%, #fff8b5, #ffd46b 60%, #ff9c2a 100%);
+    box-shadow:
+      0 0 16px 6px rgba(255,200,60,.55),
+      0 0 28px 10px rgba(255,150,40,.35),
+      0 0 44px 16px rgba(255,120,20,.25);
+    animation: flicker .12s infinite, flameSway 1.6s ease-in-out infinite alternate;
+    mix-blend-mode: screen;
+  }
+  .flame::after{
+    content:"";
+    position:absolute; inset:-35% -35% 30% -35%;
+    border-radius:50%;
+    background:radial-gradient(50% 70% at 50% 40%, rgba(255,255,220,.9), rgba(255,230,140,.3) 55%, transparent 70%);
+    filter:blur(4px);
+  }
+  .flame.f2{ --x:37%; --y:14%; }
+  .flame.f3{ --x:63%; --y:14%; }
+
+  @keyframes flicker{
+    0%{ transform:translate(-50%,-100%) scale(1) rotate(-1deg); filter:hue-rotate(0deg) brightness(1); }
+    50%{ transform:translate(-50%,-101%) scale(1.08) rotate(1deg); filter:hue-rotate(-6deg) brightness(1.08); }
+    100%{ transform:translate(-50%,-100%) scale(0.96) rotate(-1deg); filter:hue-rotate(4deg) brightness(0.95); }
+  }
+  @keyframes flameSway{
+    from{ margin-left:-2px } to{ margin-left:2px }
+  }
+  @keyframes sway{ from{ transform:rotate(-1.5deg) } to{ transform:rotate(1.5deg) } }
+
+  /* ===== Confetti (potongan kertas) ===== */
+  canvas#confetti{ position:fixed; inset:0; z-index:1; pointer-events:none; }
+
+  /* ===== Gift Screen (opening) ===== */
+  .gift-screen{
+    position:relative; z-index:3; text-align:center;
+    display:grid; gap:16px; place-items:center;
+    padding:24px; backdrop-filter:saturate(120%);
+  }
+  .gift-screen img{ width:min(48vmin,320px); animation:bounce 1.6s infinite; }
+  .btn{
+    padding:12px 20px; font-weight:700; border:0; border-radius:999px;
+    background:var(--pink); color:#fff; cursor:pointer; box-shadow:0 8px 18px rgba(0,0,0,.25);
+  }
+  .btn:hover{ background:var(--pink-dark) }
+  @keyframes bounce{
+    0%,100%{ transform:translateY(0) }
+    50%{ transform:translateY(-8px) }
+  }
+
+  /* ===== Slides ===== */
+  .slides{ position:relative; z-index:2; width:min(92vw,1000px); }
+  .slide{
+    display:none; text-align:center; padding:16px 18px 96px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.18);
+    border-radius:22px; box-shadow:0 10px 30px rgba(0,0,0,.25);
+    backdrop-filter: blur(6px) saturate(120%);
+    animation:fadeIn .6s ease;
+  }
+  .slide.active{ display:block }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:translateY(0)} }
+
+  .slide h2{ margin:6px 0 10px; font-size:clamp(22px,4.6vw,34px) }
+  .slide p{ margin:8px auto 14px; max-width:60ch; line-height:1.45; font-size:clamp(15px,3.6vw,18px) }
+
+  .media{
+    display:grid; place-items:center; margin:8px auto 6px;
+  }
+  .photo {
+    width: min(86vw, 720px);
+    max-height: 58vh;
+    object-fit: contain; /* Gambar akan menyesuaikan area tanpa terpotong */
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.35);
+}
+
+
+  /* Nav */
+  .nav{
+    z-index:3; position:fixed; bottom:18px; inset-inline:0; display:flex; gap:10px; justify-content:center;
+  }
+  .nav .btn{ padding:12px 18px; min-width:120px }
+
+  /* Responsive tweaks */
+  @media (max-width:600px){
+    .gift-screen img{ width:min(56vmin,300px) }
+    .photo{ max-height:50vh }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background cake + flames -->
+<div class="bg-wrap" aria-hidden="true">
+  <div class="cake-wrap">
+    <!-- Gambar kue 3D transparan -->
+    <img src="cake-3d.png" alt="" class="cake-img" />
+    <!-- Posisi lilin, sesuaikan jika perlu -->
+    <span class="flame f1"></span>
+    <span class="flame f2"></span>
+    <span class="flame f3"></span>
+  </div>
+</div>
+
+<!-- Confetti -->
+<canvas id="confetti"></canvas>
+
+<!-- Opening gift screen -->
+<div id="giftScreen" class="gift-screen">
+    <h2>Haloooowww Leoni</h2>
+  <img src="giftsatu.png" alt="giftsatu">
+  <button class="btn" id="startBtn">🎁 Klik di sini 🎁</button>
+</div>
+
+<!-- Slides -->
+<div class="slides" id="slides" style="display:none;">
+  <!-- 8 slides: setiap slide ada teks + foto -->
+  <section class="slide active">
+    <h2>Selamat Ulang Tahun Oniwwww yang ke 21! 🎉</h2>
+    <p>Wish u all the best oniww, Semoga panjang umur sehat selalu, apa yang dicita-citakan tercapai, semoga selalu bisa bikin bangga orang tua dengan pencapaian-pencapaian yang keren kedepannya, Aminn .</p>
+    <div class="media"><img src="Leoni1.png" class="Leoni1" alt="Leoni1"></div>
+  </section>
+
+  <section class="slide">
+    <h2>Little Message</h2>
+    <p>Adaa satu doaaa dari aku semoga dapet pacar satu juta triliun, woww banyak banget kan, gapapah asal jangann si onoooh </p>
+    <div class="media"><img src="Foto1.jpg" class="photo" alt="Foto 2"></div>
+  </section>
+
+  <section class="slide">
+    <h2>Semangattttttsss 45 💫</h2>
+    <p>Semangatt yaa bestttttt kuuliahhnyaa, dengan segala gebrakannya hahahah daannn gausa gubris segala sesuatu yang bikin capekk, kaloo ada apa-apa bilang aku yyaaa walaupun aku bukann pak pututtt dan ga sepintarrr putut tapi semoga kamu always terputut-putut</p>
+    <div class="media"><img src="Foto2.jpg" class="photo" alt="Foto 3"></div>
+  </section>
+
+  <section class="slide">
+    <h2>Nyamnyammm</h2>
+    <p>Always happy yaa, karena banyak cobaan yang belum dicobaiinn, eh maksudnya makanan yang belumm kitaa cobaiin, wishlist mamamm mie ayam yummyyyy </p>
+    <div class="media"><img src="Foto3.jpg" class="photo" alt="Foto 4"></div>
+  </section>
+
+  <section class="slide">
+    <h2>satu harapan untuk oniwwchann🤝</h2>
+    <p>Semoga selalu dipertemukan dengan orang-orang yang sayang, mendukung sepenuh hati, dan tulus yaa.</p>
+    <div class="media"><img src="Foto4.jpg" class="photo" alt="Foto 5"></div>
+  </section>
+
+  <section class="slide">
+    <h2>Udaah 21 yaa☁️</h2>
+    <p>Semoga pak ustadz sholeh nya sama Allah buruan di spilll Aminn, biar gausa crush in si onohhhhhh</p>
+    <div class="media"><img src="Foto5.webp" class="photo" alt="Foto 6"></div>
+  </section>
+
+  <section class="slide">
+    <h2>??????🗺️</h2>
+    <p>Aku gatauuu mau nulis apa lagii, tapii intinya happy birthdayyy yaa besttt, maaf yaa ucapannyaa ini nda perfectt, soalnya anak IT nya magang iniii, hehehh</p>
+    <div class="media"><img src="Foto6.jpg" class="photo" alt="Foto 7"></div>
+  </section>
+
+  <section class="slide">
+    <h2>Happy Birthday! 🎂</h2>
+    <p>Semoga tahun ini di usiaa 21 tahun jadi bab paling manis sejauh ini. Terima kasih sudah berjalan sejauh ini. 🫶</p>
+    <div class="media"><img src="Foto7.webp" class="photo" alt="Foto 8"></div>
+</section>
+
+    <section class="slide">
+        <h2>First Video🎥</h2>
+        <p>semogaa kamuu sukaaaa💖</p>
+        <div class="media">
+          <video controls class="photo" style="max-height:60vh;">
+            <source src="Videoleoni1.mp4" type="video/mp4">
+          </video>
+        </div>
+  </section>
+
+  <section class="slide">
+    <h2>Second Video🎥</h2>
+    <p>Ini slide terakhir cuteee banget menurutkuuuu💖, see youuu</p>
+    <div class="media">
+      <video controls class="photo" style="max-height:60vh;">
+        <source src="Videoleoni2.mp4" type="video/mp4">
+      </video>
+    </div>
+</section>
+</div>
+
+<!-- Nav -->
+<div id="nav" class="nav" style="display:none;">
+  <button class="btn" id="prevBtn">⬅ Sebelumnya</button>
+  <button class="btn" id="nextBtn">Berikutnya ➡</button>
+</div>
+
+<!-- Music (diputar saat user klik start agar aman autoplay di mobile) -->
+<audio id="music" src="Lagumonokrom.mp3" preload="auto" loop></audio>
+
+<script>
+  /* ===== Slides + Music control ===== */
+  const slidesEl = document.getElementById('slides');
+  const navEl = document.getElementById('nav');
+  const startBtn = document.getElementById('startBtn');
+  const music = document.getElementById('music');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let current = 0;
+
+  function showSlide(i){
+    slides.forEach(s => s.classList.remove('active'));
+    slides[i].classList.add('active');
+  }
+  function nextSlide(){
+    current = (current + 1) % slides.length;
+    showSlide(current);
+  }
+  function prevSlide(){
+    current = (current - 1 + slides.length) % slides.length;
+    showSlide(current);
+  }
+
+  startBtn.addEventListener('click', async ()=>{
+    document.getElementById('giftScreen').style.display = 'none';
+    slidesEl.style.display = 'block';
+    navEl.style.display = 'flex';
+    showSlide(0);
+    try{ await music.play(); }catch(e){ /* user gesture already happened, safe */ }
+  });
+
+  document.getElementById('nextBtn').addEventListener('click', nextSlide);
+  document.getElementById('prevBtn').addEventListener('click', prevSlide);
+
+  /* ===== Confetti (rectangles & streamers) ===== */
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let W, H, pieces = [];
+  function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+  addEventListener('resize', resize); resize();
+
+  function makePiece(){
+    const isStreamer = Math.random() < 0.28; // campur kertas & pita panjang
+    return {
+      x: Math.random()*W,
+      y: -20 - Math.random()*H,
+      w: isStreamer ? (8 + Math.random()*14) : (4 + Math.random()*8),
+      h: isStreamer ? (24 + Math.random()*44) : (2 + Math.random()*5),
+      vx: -1.5 + Math.random()*3,
+      vy: 2 + Math.random()*3,
+      rot: Math.random()*Math.PI*2,
+      vr: -0.15 + Math.random()*0.3,
+      hue: Math.floor(Math.random()*360),
+      a: 0.7 + Math.random()*0.3,
+      streamer: isStreamer
+    };
+  }
+  for(let i=0;i<220;i++) pieces.push(makePiece());
+
+  function step(){
+    ctx.clearRect(0,0,W,H);
+    for(const p of pieces){
+      // draw
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = p.a;
+      // gradien ringan biar keliatan kertas
+      const grad = ctx.createLinearGradient(-p.w/2,-p.h/2, p.w/2,p.h/2);
+      grad.addColorStop(0, `hsl(${p.hue},100%,65%)`);
+      grad.addColorStop(1, `hsl(${(p.hue+25)%360},100%,55%)`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+      ctx.restore();
+
+      // physics
+      p.x += p.vx + Math.sin(p.y*0.02)*0.3;
+      p.y += p.vy;
+      p.rot += p.vr*(p.streamer?0.6:1);
+      p.vy += 0.005; // gravity
+      if(p.y > H+30){
+        Object.assign(p, makePiece(), { y:-20 });
+      }
+      if(p.x<-50) p.x = W+50;
+      if(p.x>W+50) p.x = -50;
+    }
+    requestAnimationFrame(step);
+  }
+  step();
+</script>
+</body>
+</html>
